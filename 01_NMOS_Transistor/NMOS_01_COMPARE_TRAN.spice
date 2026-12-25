@@ -1,0 +1,104 @@
+* SKY130 NMOS Pre-layout vs Post-layout Transient
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.include NMOS_01_PEX.spice
+
+.temp 27
+
+VDD VDD 0 1.8
+
+* Input pulse
+VIN G 0 PULSE(0 1.8 1n 10p 10p 2n 4n)
+
+* Pre-layout circuit
+RPRE VDD DPRE 5k
+CLPRE DPRE 0 1f
+
+XPRE DPRE G 0 0 sky130_fd_pr__nfet_01v8
++ w=0.5 l=0.15
++ ad=0.2125 as=0.2125
++ pd=1.85 ps=1.85
+
+* Post-layout circuit
+RPOST VDD DPOST 5k
+CLPOST DPOST 0 1f
+
+XPOST DPOST G 0 0 NMOS_01
+
+.control
+
+tran 0.5p 10n 0 0.5p
+
+* Measure output voltage levels
+meas tran high_pre MAX v(dpre) FROM=0.5n TO=0.9n
+meas tran low_pre MIN v(dpre) FROM=2n TO=2.9n
+
+meas tran high_post MAX v(dpost) FROM=0.5n TO=0.9n
+meas tran low_post MIN v(dpost) FROM=2n TO=2.9n
+
+* Output midpoint voltages
+let mid_pre = (high_pre+low_pre)/2
+let mid_post = (high_post+low_post)/2
+
+* 10 percent and 90 percent levels
+let v10_pre = low_pre+0.1*(high_pre-low_pre)
+let v90_pre = low_pre+0.9*(high_pre-low_pre)
+
+let v10_post = low_post+0.1*(high_post-low_post)
+let v90_post = low_post+0.9*(high_post-low_post)
+
+* High-to-low propagation delay
+meas tran tphl_pre TRIG v(g) VAL=0.9 RISE=1 TARG v(dpre) VAL=$&mid_pre FALL=1
+
+meas tran tphl_post TRIG v(g) VAL=0.9 RISE=1 TARG v(dpost) VAL=$&mid_post FALL=1
+
+* Low-to-high propagation delay
+meas tran tplh_pre TRIG v(g) VAL=0.9 FALL=1 TARG v(dpre) VAL=$&mid_pre RISE=1
+
+meas tran tplh_post TRIG v(g) VAL=0.9 FALL=1 TARG v(dpost) VAL=$&mid_post RISE=1
+
+* Rise time
+meas tran tr_pre TRIG v(dpre) VAL=$&v10_pre RISE=1 TARG v(dpre) VAL=$&v90_pre RISE=1
+
+meas tran tr_post TRIG v(dpost) VAL=$&v10_post RISE=1 TARG v(dpost) VAL=$&v90_post RISE=1
+
+* Fall time
+meas tran tf_pre TRIG v(dpre) VAL=$&v90_pre FALL=1 TARG v(dpre) VAL=$&v10_pre FALL=1
+
+meas tran tf_post TRIG v(dpost) VAL=$&v90_post FALL=1 TARG v(dpost) VAL=$&v10_post FALL=1
+
+* Average propagation delay
+let tpd_pre = (tphl_pre+tplh_pre)/2
+let tpd_post = (tphl_post+tplh_post)/2
+
+let delay_change = 100*(tpd_post-tpd_pre)/tpd_pre
+
+echo ===== PRE-LAYOUT RESULTS =====
+
+print high_pre low_pre
+print tphl_pre tplh_pre
+print tr_pre tf_pre tpd_pre
+
+echo ===== POST-LAYOUT RESULTS =====
+
+print high_post low_post
+print tphl_post tplh_post
+print tr_post tf_post tpd_post
+
+echo ===== DELAY COMPARISON =====
+
+print delay_change
+
+* Save simulation data
+set wr_singlescale
+set wr_vecnames
+
+wrdata NMOS_01_COMPARE_TRAN.dat v(g) v(dpre) v(dpost)
+
+write NMOS_01_COMPARE_TRAN.raw
+
+quit
+
+.endc
+.end

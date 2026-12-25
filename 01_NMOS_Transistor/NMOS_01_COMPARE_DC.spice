@@ -1,0 +1,75 @@
+* SKY130 NMOS Pre-layout vs Post-layout DC
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.include NMOS_01_PEX.spice
+
+.temp 27
+
+VG G 0 0
+
+VD_PRE DPRE 0 1.8
+VD_POST DPOST 0 1.8
+
+* Reference transistor with matched geometry
+XPRE DPRE G 0 0 sky130_fd_pr__nfet_01v8
++ w=0.5 l=0.15
++ ad=0.2125 as=0.2125
++ pd=1.85 ps=1.85
+
+* Extracted physical layout
+XPOST DPOST G 0 0 NMOS_01
+
+.control
+
+dc VG 0 1.8 1m
+
+let id_pre = -i(VD_PRE)
+let id_post = -i(VD_POST)
+
+let gm_pre = deriv(id_pre)
+let gm_post = deriv(id_post)
+
+let ion_pre = id_pre[length(id_pre)-1]
+let ion_post = id_post[length(id_post)-1]
+
+let ioff_pre = id_pre[0]
+let ioff_post = id_post[0]
+
+let ratio_pre = ion_pre/ioff_pre
+let ratio_post = ion_post/ioff_post
+
+meas dc vth_pre FIND v(G) WHEN id_pre=3.333333u RISE=1
+meas dc vth_post FIND v(G) WHEN id_post=3.333333u RISE=1
+
+meas dc gmmax_pre MAX gm_pre
+meas dc gmmax_post MAX gm_post
+
+let ion_change = 100*(ion_post-ion_pre)/ion_pre
+let max_id_difference = vecmax(abs(id_post-id_pre))
+
+echo ===== PRE-LAYOUT RESULTS =====
+
+print ion_pre ioff_pre ratio_pre
+print vth_pre gmmax_pre
+
+echo ===== POST-LAYOUT RESULTS =====
+
+print ion_post ioff_post ratio_post
+print vth_post gmmax_post
+
+echo ===== COMPARISON =====
+
+print ion_change max_id_difference
+
+set wr_singlescale
+set wr_vecnames
+
+wrdata NMOS_01_COMPARE_DC.dat id_pre id_post gm_pre gm_post
+
+write NMOS_01_COMPARE_DC.raw
+
+quit
+
+.endc
+.end

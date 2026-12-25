@@ -1,0 +1,6 @@
+* NGSPICE file created from NMOS_01.ext - technology: sky130A
+
+.subckt NMOS_01 D G S B
+X0 D G S B sky130_fd_pr__nfet_01v8 ad=0.2125 pd=1.85 as=0.2125 ps=1.85 w=0.5 l=0.15
+.ends
+

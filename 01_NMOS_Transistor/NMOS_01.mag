@@ -1,0 +1,75 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798202662
+<< nmos >>
+rect 85 0 115 100
+<< ndiff >>
+rect 0 67 85 100
+rect 0 33 24 67
+rect 58 33 85 67
+rect 0 0 85 33
+rect 115 67 200 100
+rect 115 33 142 67
+rect 176 33 200 67
+rect 115 0 200 33
+<< ndiffc >>
+rect 24 33 58 67
+rect 142 33 176 67
+<< psubdiff >>
+rect 30 -108 170 -80
+rect 30 -142 83 -108
+rect 117 -142 170 -108
+rect 30 -170 170 -142
+<< psubdiffcont >>
+rect 83 -142 117 -108
+<< poly >>
+rect 67 186 133 202
+rect 67 152 83 186
+rect 117 152 133 186
+rect 67 136 133 152
+rect 85 100 115 136
+rect 85 -30 115 0
+<< polycont >>
+rect 83 152 117 186
+<< locali >>
+rect 83 186 117 202
+rect 83 136 117 152
+rect 24 67 58 83
+rect 24 17 58 33
+rect 142 67 176 83
+rect 142 17 176 33
+rect 83 -108 117 -92
+rect 83 -158 117 -142
+<< viali >>
+rect 83 152 117 186
+rect 24 33 58 67
+rect 142 33 176 67
+rect 83 -142 117 -108
+<< metal1 >>
+rect 70 186 130 204
+rect 70 152 83 186
+rect 117 152 130 186
+rect 70 134 130 152
+rect 11 67 71 85
+rect 11 33 24 67
+rect 58 33 71 67
+rect 11 15 71 33
+rect 129 67 189 85
+rect 129 33 142 67
+rect 176 33 189 67
+rect 129 15 189 33
+rect 70 -108 130 -90
+rect 70 -142 83 -108
+rect 117 -142 130 -108
+rect 70 -160 130 -142
+<< labels >>
+rlabel metal1 36 45 46 55 0 S
+port 3 nsew
+rlabel metal1 154 45 164 55 0 D
+port 1 nsew
+rlabel metal1 95 164 105 174 0 G
+port 2 nsew
+rlabel metal1 95 -130 105 -120 0 B
+port 4 nsew
+<< end >>

@@ -1,0 +1,4 @@
+* NMOS reference circuit
+.subckt NMOS_01 D G S B
+X1 D G S B sky130_fd_pr__nfet_01v8 W=0.5 L=0.15
+.ends NMOS_01

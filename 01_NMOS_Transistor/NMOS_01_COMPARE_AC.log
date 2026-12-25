@@ -1,0 +1,30 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * sky130 nmos pre-layout vs post-layout ac
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+===== DC OPERATING POINT =====
+v(g) = 9.000000e-01
+v(dpre) = 1.668996e+00
+v(dpost) = 1.668996e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1201
+bw_pre              =  2.47973e+10
+bw_post             =  2.29298e+10
+===== AC COMPARISON RESULTS =====
+gain_dc_pre = -1.20369e+00
+gain_dc_post = -1.20369e+00
+bw_pre = 2.479735e+10
+bw_post = 2.292975e+10
+bw_change = -7.53145e+00
+binary raw file "NMOS_01_COMPARE_AC.raw"
+ngspice-47+ done

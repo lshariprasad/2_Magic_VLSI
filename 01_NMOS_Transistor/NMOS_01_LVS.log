@@ -1,0 +1,22 @@
+
+Subcircuit summary:
+Circuit 1: NMOS_01                         |Circuit 2: NMOS_01                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (1)                |sky130_fd_pr__nfet_01v8 (1)                
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: NMOS_01                         |Circuit 2: NMOS_01                         
+-------------------------------------------|-------------------------------------------
+G                                          |G                                          
+S                                          |S                                          
+D                                          |D                                          
+B                                          |B                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NMOS_01 and NMOS_01 are equivalent.
+Circuits match uniquely.

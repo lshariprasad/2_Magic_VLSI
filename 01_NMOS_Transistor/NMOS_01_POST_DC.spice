@@ -1,0 +1,56 @@
+* SKY130 NMOS Post-Layout DC Simulation
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.include NMOS_01_PEX.spice
+
+.temp 27
+
+VD D 0 1.8
+VG G 0 0
+
+XNMOS D G 0 0 NMOS_01
+
+.control
+
+dc VG 0 1.8 1m
+
+* Drain current
+let id = -i(VD)
+
+* Transconductance
+let gm = deriv(id)
+
+* ON and OFF currents
+let ion = id[length(id)-1]
+let ioff = id[0]
+
+* ON/OFF current ratio
+let ion_ioff = ion/ioff
+
+* Constant-current threshold voltage
+meas dc vth_cc FIND v(G) WHEN id=3.333333u RISE=1
+
+* Maximum transconductance
+meas dc gm_max MAX gm
+
+* Display results
+echo ===== NMOS POST-LAYOUT RESULTS =====
+
+print ion
+print ioff
+print ion_ioff
+print vth_cc
+print gm_max
+
+* Save simulation files
+write NMOS_01_POST_DC.raw
+
+set wr_singlescale
+set wr_vecnames
+wrdata NMOS_01_POST_DC.dat id gm
+
+quit
+
+.endc
+.end

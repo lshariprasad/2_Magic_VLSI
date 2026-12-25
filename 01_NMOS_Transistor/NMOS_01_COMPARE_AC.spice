@@ -1,0 +1,83 @@
+* SKY130 NMOS Pre-layout vs Post-layout AC
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.include NMOS_01_PEX.spice
+
+.temp 27
+
+* Power supply
+VDD VDD 0 1.8
+
+* Input signal and DC bias
+VIN G 0 DC 0.9 AC 1
+
+* Pre-layout amplifier
+RPRE VDD DPRE 5k
+CLPRE DPRE 0 1f
+
+XPRE DPRE G 0 0 sky130_fd_pr__nfet_01v8
++ w=0.5 l=0.15
++ ad=0.2125 as=0.2125
++ pd=1.85 ps=1.85
+
+* Post-layout amplifier
+RPOST VDD DPOST 5k
+CLPOST DPOST 0 1f
+
+XPOST DPOST G 0 0 NMOS_01
+
+.control
+
+* DC operating point
+op
+
+echo ===== DC OPERATING POINT =====
+
+print v(g) v(dpre) v(dpost)
+
+* AC frequency sweep
+ac dec 100 1 1T
+
+* Voltage gain in dB
+let gain_pre = db(v(dpre)/v(g))
+let gain_post = db(v(dpost)/v(g))
+
+* Phase response in degrees
+let phase_pre = 180/PI*cph(v(dpre)/v(g))
+let phase_post = 180/PI*cph(v(dpost)/v(g))
+
+* Low-frequency voltage gain
+let gain_dc_pre = gain_pre[0]
+let gain_dc_post = gain_post[0]
+
+* Relative -3 dB levels
+let relative_pre = gain_pre-gain_dc_pre
+let relative_post = gain_post-gain_dc_post
+
+* Bandwidth measurement
+meas ac bw_pre WHEN relative_pre=-3 FALL=1
+meas ac bw_post WHEN relative_post=-3 FALL=1
+
+echo ===== AC COMPARISON RESULTS =====
+
+print gain_dc_pre
+print gain_dc_post
+print bw_pre
+print bw_post
+
+let bw_change = 100*(bw_post-bw_pre)/bw_pre
+print bw_change
+
+* Save results
+set wr_singlescale
+set wr_vecnames
+
+wrdata NMOS_01_COMPARE_AC.dat gain_pre gain_post phase_pre phase_post
+
+write NMOS_01_COMPARE_AC.raw
+
+quit
+
+.endc
+.end

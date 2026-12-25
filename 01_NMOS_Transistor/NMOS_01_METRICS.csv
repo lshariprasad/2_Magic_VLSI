@@ -1,0 +1,14 @@
+Parameter,Pre-layout,Post-layout,Unit,Change_percent
+Threshold voltage,0.7041755,0.7041755,V,0
+ON current,248.4935,248.4935,uA,0
+OFF current,1.908324,1.908324,pA,0
+ON OFF ratio,1.302155e8,1.302155e8,ratio,0
+Maximum transconductance,256.7024,256.7024,uS,0
+Low frequency gain,-1.20369,-1.20369,dB,0
+Bandwidth,24.79735,22.92975,GHz,-7.53145
+Rise time,16.92977,18.04436,ps,6.58
+Fall time,13.51827,14.44419,ps,6.85
+High to low delay,7.745322,8.091463,ps,4.47
+Low to high delay,4.810207,5.226406,ps,8.65
+Average propagation delay,6.277765,6.658934,ps,6.071747
+Additional extracted capacitance sum,0,0.36274,fF,NA
