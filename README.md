@@ -1,64 +1,59 @@
-# Magic VLSI — Physical Design Projects
+# Magic VLSI physical design lab
+**Hari Prasad L S** · 1 completed project · 12 simulation graphs · 14 layout captures · SKY130A
 
-## From Transistors to Silicon
+[Explore the physical design](01_NMOS_Transistor/) · [Download ZIP](https://github.com/lshariprasad/2_Magic_VLSI/archive/refs/heads/main.zip) · [Xschem waveform lab](https://github.com/lshariprasad/1_Xschem)
 
-An open-source VLSI physical design portfolio
-using Magic, SKY130A, Netgen, KLayout and Ngspice.
+From transistor layout to physical verification and post-layout characterization. Each completed project includes original layout files, extracted netlists, simulation decks and recorded results.
 
-**Author:** HARI PRASAD L S
+| Screenshot | Experiment | Design question | Results |
+|---|---|---|---|
+| [<img src="01_NMOS_Transistor/screenshots/01_MAGIC_FULL_LAYOUT_DRC_ZERO.png" width="185" alt="Complete NMOS layout in Magic">](01_NMOS_Transistor/screenshots/01_MAGIC_FULL_LAYOUT_DRC_ZERO.png) | [01 · SKY130 NMOS physical layout](01_NMOS_Transistor/) | How do diffusion, polysilicon and contacts form a four-terminal transistor? | [Layout](01_NMOS_Transistor/#physical-layout) · [LVS](01_NMOS_Transistor/NMOS_01_LVS.log) |
 
-## Featured Project
+## NMOS — layout and waveform gallery
 
-### 01 — NMOS Transistor Physical Design
+| Screenshot | Analysis | Design question | Explore |
+|---|---|---|---|
+| [<img src="01_NMOS_Transistor/screenshots/08_KLAYOUT_GDSII_OVERVIEW.png" width="185" alt="Exported GDSII in KLayout">](01_NMOS_Transistor/screenshots/08_KLAYOUT_GDSII_OVERVIEW.png) | GDSII visualization | Does the exported geometry retain the device and contact structure? | [GDSII](01_NMOS_Transistor/#gdsii-visualization) |
+| [<img src="01_NMOS_Transistor/graphs/05_PARASITIC_CAPACITANCES.png" width="185" alt="Extracted coupling capacitances">](01_NMOS_Transistor/graphs/05_PARASITIC_CAPACITANCES.png) | Parasitic extraction | Which terminal pairs contribute additional capacitance? | [PEX](01_NMOS_Transistor/#parasitic-capacitance-extraction) |
+| [<img src="01_NMOS_Transistor/graphs/01_ID_VGS.png" width="185" alt="Drain current versus gate voltage">](01_NMOS_Transistor/graphs/01_ID_VGS.png) | DC characterization | How does gate voltage control drain current? | [DC](01_NMOS_Transistor/#dc-characterization) |
+| [<img src="01_NMOS_Transistor/graphs/06_DC_COMPARISON.png" width="185" alt="Matched pre-layout and post-layout DC curves">](01_NMOS_Transistor/graphs/06_DC_COMPARISON.png) | DC comparison | Why do added capacitances leave steady-state current unchanged? | [Compare](01_NMOS_Transistor/#dc-comparison) |
+| [<img src="01_NMOS_Transistor/graphs/07_AC_GAIN_COMPARISON.png" width="185" alt="AC gain comparison">](01_NMOS_Transistor/graphs/07_AC_GAIN_COMPARISON.png) | AC frequency response | How does layout capacitance change amplifier bandwidth? | [Waveforms](01_NMOS_Transistor/#ac-frequency-response) |
+| [<img src="01_NMOS_Transistor/graphs/09_TRANSIENT_COMPARISON.png" width="185" alt="Transient switching comparison">](01_NMOS_Transistor/graphs/09_TRANSIENT_COMPARISON.png) | Transient response | How do parasitics affect switching delay? | [Waveforms](01_NMOS_Transistor/#transient-switching-response) |
 
-[![NMOS Layout](01_NMOS_Transistor/screenshots/01_MAGIC_FULL_LAYOUT_DRC_ZERO.png)](01_NMOS_Transistor/)
+## Verification and performance
 
-[Explore Complete Project](01_NMOS_Transistor/)
+| Metric | Result |
+|---|---|
+| Magic DRC | 0 errors |
+| Netgen LVS | Unique match |
+| KLayout | GDSII visually inspected |
+| Additional extracted capacitance sum | 0.36274 fF |
+| Bandwidth (pre → post) | 24.797 → 22.930 GHz |
+| Average propagation delay (pre → post) | 6.278 → 6.659 ps |
 
-## Project Roadmap
+[Performance CSV](01_NMOS_Transistor/NMOS_01_METRICS.csv) · [All graphs](01_NMOS_Transistor/graphs/) · [All screenshots](01_NMOS_Transistor/screenshots/)
 
-| No. | Project | Status |
+## Project roadmap
+
+| No. | Experiment | Status |
 |---|---|---|
-| 01 | [NMOS Transistor](01_NMOS_Transistor/) | Completed |
-| 02 | PMOS Transistor | Upcoming |
-| 03 | CMOS Inverter | Planned |
-| 04 | CMOS NAND Gate | Planned |
-| 05 | CMOS NOR Gate | Planned |
-| 06 | CMOS XOR Gate | Planned |
-| 07 | Transmission Gate | Planned |
-| 08 | CMOS Ring Oscillator | Planned |
-| 09 | 6T SRAM Cell | Planned |
-| 10 | CMOS Full Adder | Planned |
+| 01 | [NMOS transistor](01_NMOS_Transistor/) | Completed |
+| 02 | PMOS transistor | Upcoming |
+| 03 | CMOS inverter | Planned |
+| 04 | CMOS NAND gate | Planned |
+| 05 | CMOS NOR gate | Planned |
+| 06 | CMOS XOR gate | Planned |
+| 07 | Transmission gate | Planned |
+| 08 | CMOS ring oscillator | Planned |
+| 09 | 6T SRAM cell | Planned |
+| 10 | CMOS full adder | Planned |
 
-## Physical Design Workflow
+## Reading the results
 
-1. Transistor-level physical layout
-2. Design Rule Check
-3. Layout Versus Schematic
-4. GDSII generation
-5. KLayout visualization
-6. Parasitic extraction
-7. Post-layout simulation
-8. Performance characterization
-9. Technical documentation
+Thumbnails open the original screenshots and recorded simulation plots. The NMOS comparison uses matched transistor and junction geometry. The extracted network includes additional capacitances, not distributed interconnect resistance. Bandwidth and delay refer to the selected resistive-load testbench, not intrinsic transistor speed. KLayout inspection is visual; DRC and LVS were performed using Magic and Netgen respectively.
 
-## Technology and Tools
+## Running the experiments
 
-- SKY130A Open PDK
-- Magic VLSI
-- Netgen
-- KLayout
-- Ngspice
-- Python
-- NumPy
-- Matplotlib
+Use Magic with the SKY130A technology configuration, Netgen for LVS, KLayout for GDSII visualization and ngspice for simulation. Python, NumPy and Matplotlib generate the plots. Adjust local PDK paths before running the supplied scripts. The PDK is not bundled.
 
-## Related Repository
-
-[Xschem VLSI Design Projects](https://github.com/lshariprasad/1_Xschem)
-
-## Learning Objective
-
-Develop practical experience in transistor-level
-layout, physical verification and post-layout
-performance analysis using open-source EDA tools.
+See the [project documentation](01_NMOS_Transistor/#reproducing-the-simulations) for commands. Results are simulated, not fabricated silicon measurements. No interactive viewer is currently provided.
