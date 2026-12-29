@@ -1,0 +1,22 @@
+* PMOS comparison at 27 C
+.lib "/usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include PMOS_01_PEX_sim.spice
+.temp 27
+VDD supply 0 1.8
+Xpre dp g supply supply sky130_fd_pr__pfet_01v8 w=1 l=0.15 ad=0.525 as=0.525 pd=3.05 ps=3.05
+Xpost dq g supply supply 0 PMOS_01
+Rp dp 0 5k
+Rq dq 0 5k
+Cp dp 0 1f
+Cq dq 0 1f
+VIN g 0 PULSE(0 1.8 1n 10p 10p 2n 4n)
+.control
+set numdgt=15
+set wr_vecnames
+set wr_singlescale
+tran 0.25p 5n 0 0.25p
+wrdata PMOS_01_COMPARE_TRAN.dat v(g) v(dp) v(dq)
+write PMOS_01_COMPARE_TRAN.raw
+quit
+.endc
+.end

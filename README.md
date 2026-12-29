@@ -57,3 +57,10 @@ Thumbnails open the original screenshots and recorded simulation plots. The NMOS
 Use Magic with the SKY130A technology configuration, Netgen for LVS, KLayout for GDSII visualization and ngspice for simulation. Python, NumPy and Matplotlib generate the plots. Adjust local PDK paths before running the supplied scripts. The PDK is not bundled.
 
 See the [project documentation](01_NMOS_Transistor/#reproducing-the-simulations) for commands. Results are simulated, not fabricated silicon measurements. No interactive viewer is currently provided.
+
+
+## [02 · SKY130 PMOS transistor](02_PMOS_Transistor/)
+
+Magic DRC passed · Netgen LVS matched · 10 extracted capacitors · [Simulation results](02_PMOS_Transistor/PMOS_01_METRICS.csv)
+
+![PMOS rising edge](02_PMOS_Transistor/graphs/08_Rising_edge.png)

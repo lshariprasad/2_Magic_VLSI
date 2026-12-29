@@ -1,0 +1,16 @@
+* NGSPICE file created from PMOS_01.ext - technology: sky130A
+
+.subckt PMOS_01 D G S B
+X0 D G S B sky130_fd_pr__pfet_01v8 ad=0.525 pd=3.05 as=0.525 ps=3.05 w=1 l=0.15
+C0 B G 0.16561f
+C1 B S 0.02131f
+C2 B D 0.02131f
+C3 G S 0.0056f
+C4 G D 0.0056f
+C5 S D 0.0404f
+C6 D VSUBS 0.04224f
+C7 S VSUBS 0.04224f
+C8 G VSUBS 0.09313f
+C9 B VSUBS 0.93898f
+.ends
+
