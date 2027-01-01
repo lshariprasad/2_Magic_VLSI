@@ -1,0 +1,23 @@
+
+Subcircuit summary:
+Circuit 1: CMOS_INVERTER_01                |Circuit 2: CMOS_INVERTER_01                
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (1)                |sky130_fd_pr__pfet_01v8 (1)                
+sky130_fd_pr__nfet_01v8 (1)                |sky130_fd_pr__nfet_01v8 (1)                
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: CMOS_INVERTER_01                |Circuit 2: CMOS_INVERTER_01                
+-------------------------------------------|-------------------------------------------
+VOUT                                       |VOUT                                       
+VIN                                        |VIN                                        
+VDD                                        |VDD                                        
+GND                                        |GND                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes CMOS_INVERTER_01 and CMOS_INVERTER_01 are equivalent.
+Circuits match uniquely.

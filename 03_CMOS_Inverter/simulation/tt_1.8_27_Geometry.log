@@ -1,0 +1,31 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * inverter characterization tt_1.8_27_geometry
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00  [                        ]   0%
+No. of Data Rows : 1801
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+supply                                     1.8
+in                                           0
+out                                        1.8
+vin#branch                                   0
+vdd#branch                        -1.90855e-12
+
+ Reference value :  7.25280e-10  [==                      ]   8%
+ Reference value :  3.31750e-09  [=========               ]  37%
+ Reference value :  6.24650e-09  [=================       ]  69%
+No. of Data Rows : 9032
+ngspice-47+ done

@@ -1,0 +1,19 @@
+* Inverter characterization tt_1.8_27_Geometry
+.lib "/usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include CMOS_INVERTER_01.spice
+.temp 27
+.options reltol=1e-5 abstol=1e-15 vntol=1e-8
+VDD supply 0 1.8
+VIN in 0 DC 0 PULSE(0 1.8 1n 20p 20p 1.98n 4n)
+Xinv in out supply 0 CMOS_INVERTER_01
+Cload out 0 10f
+.control
+set wr_singlescale
+set numdgt=15
+dc VIN 0 1.8 0.001
+wrdata tt_1.8_27_Geometry_dc.dat v(in) v(out) i(VDD)
+tran 1p 9n 0 1p
+wrdata tt_1.8_27_Geometry_tr.dat v(in) v(out) i(VDD)
+quit
+.endc
+.end

@@ -1,0 +1,19 @@
+* Inverter characterization ff_1.95_-40_Reference
+.lib "/usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" ff
+.include CMOS_INVERTER_01_reference.spice
+.temp -40
+.options reltol=1e-5 abstol=1e-15 vntol=1e-8
+VDD supply 0 1.95
+VIN in 0 DC 0 PULSE(0 1.95 1n 20p 20p 1.98n 4n)
+Xinv in out supply 0 CMOS_INVERTER_01
+Cload out 0 10f
+.control
+set wr_singlescale
+set numdgt=15
+dc VIN 0 1.95 0.001
+wrdata ff_1.95_-40_Reference_dc.dat v(in) v(out) i(VDD)
+tran 1p 9n 0 1p
+wrdata ff_1.95_-40_Reference_tr.dat v(in) v(out) i(VDD)
+quit
+.endc
+.end

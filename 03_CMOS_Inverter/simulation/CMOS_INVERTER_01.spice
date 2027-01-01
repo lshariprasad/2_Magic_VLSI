@@ -1,0 +1,7 @@
+* NGSPICE file created from CMOS_INVERTER_01.ext - technology: sky130A
+
+.subckt CMOS_INVERTER_01 VIN VOUT VDD GND
+X0 VOUT VIN VDD VDD sky130_fd_pr__pfet_01v8 ad=0.525 pd=3.05 as=0.525 ps=3.05 w=1 l=0.15
+X1 VOUT VIN GND GND sky130_fd_pr__nfet_01v8 ad=0.2625 pd=2.05 as=0.2625 ps=2.05 w=0.5 l=0.15
+.ends
+

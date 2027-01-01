@@ -1,0 +1,8 @@
+* SKY130 CMOS Inverter Reference Circuit
+
+.subckt CMOS_INVERTER_01 VIN VOUT VDD GND
+
+XMP VOUT VIN VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15
+XMN VOUT VIN GND GND sky130_fd_pr__nfet_01v8 W=0.5 L=0.15
+
+.ends CMOS_INVERTER_01
